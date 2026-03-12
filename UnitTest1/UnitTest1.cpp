@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "CppUnitTest.h"
-#include "../3.1-pkr/main.cpp"
+
+#include "../3.2-pkr/main.cpp"
 
 using namespace Microsoft::VisualStudio::CppUnitTestFramework;
 
@@ -10,19 +11,18 @@ namespace UnitTest1
 	{
 	public:
 
-		TEST_METHOD(TestNodeCreation)
+		TEST_METHOD(RemoveValueTest)
 		{
-			Node* node = new Node;
+			Node* head = nullptr;
 
-			node->data = 5;
-			node->ptr1 = nullptr;
-			node->ptr2 = nullptr;
+			appendNode(head, 1);
+			appendNode(head, 5);
+			appendNode(head, 3);
 
-			Assert::AreEqual(5, node->data);
-			Assert::IsNull(node->ptr1);
-			Assert::IsNull(node->ptr2);
+			removeByValue(head, 5);
 
-			delete node;
+			Assert::AreEqual(1, head->data);
+			Assert::AreEqual(3, head->next->data);
 		}
 	};
 }
